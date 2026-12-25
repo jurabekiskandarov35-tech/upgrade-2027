@@ -165,7 +165,7 @@ const S={
   {"k": "Mart–avgust", "t": "AI yordamchi", "w": "Sog'liq bilan bog'liq savollar har doim kurator va Baza bo'limiga o'tadi.", "p": ["Mart–aprel: ilovadagi savollar yig'iladi va bilim bazasi tuziladi", "May: AI javob loyihasini tayyorlaydi, kurator uni tekshirib yuboradi", "Iyun: oddiy savollarga AI o'zi javob beradi (Fitway)", "Iyul: Vitaway, avgust: Upgrade"]},
   {"k": "Yil davomida", "t": "Jamoa va bilim", "w": "", "p": ["Kuratorlar soni mijozlar ko'payishiga qarab bosqichma-bosqich oshiriladi", "Yangi kuratorga ustoz biriktiriladi, mustaqil ishlashdan oldin test topshiradi", "Har 2 oyda shifokorlar bilan o'quv: fevral, aprel, iyun, avgust, oktabr, dekabr", "Har bir o'quvdan keyin test o'tkaziladi va video bilim bazasiga qo'shiladi", "Yil davomida kuratorlarning muomala madaniyati kuzatib boriladi"]},
   {"k": "Yil davomida", "t": "Javob tezligi va mijoz qoniqishi", "w": "", "p": ["Mijozga javob berish vaqti qisqaradi va har bir kurator bo'yicha o'lchab boriladi", "Mijozga qulaylik yaratadigan ishlar bosqichma-bosqich barcha mahsulotlarga joriy qilinadi", "Past baho bilan ishlash: kurator bunday mijoz bilan 24 soat ichida bog'lanadi"]},
-  {"k": "Tahlil", "t": "O'rganilayotgan masalalar", "w": "", "p": ["Mahsulot tugagandan keyin mijozlar jim bo'lib qoladi", "Aktiv kuratorlar ko'proq mijozga yozadi", "Past baho qo'ygan mijozlarning yozishmalari tahlil qilinadi", "Yakshanba navbatchiligi va kuratorlarning salomatligi ko'rib chiqiladi"]},
+  {"k": "Tahlil", "t": "O'rganilayotgan masalalar", "w": "", "p": ["Aktiv kuratorlar ko'proq mijozga yozadi", "Past baho qo'ygan mijozlarning yozishmalari tahlil qilinadi", "Yakshanba navbatchiligi va kuratorlarning salomatligi ko'rib chiqiladi"]},
   {"cal": 1, "t": "Yil kalendari", "q": [["Yanvar", "Fitway ilovasi, Vitaway boti"], ["Fevral", "Upgrade boti, SMS xizmati, 1-o'quv"], ["Mart–aprel", "Savollar bazasi, 2-o'quv"], ["May–avgust", "AI yordamchi barcha brendlarda, 3- va 4-o'quvlar"], ["Sentabr–dekabr", "Qulaylik va sifatni oshirish, 5- va 6-o'quvlar, 2028 rejasi"]]},
   {"cover": 1, "lab": "Xulosa", "t": "Xulosa", "w": "«2027 yilda Service bo'limi barcha brendlarni ilova va botlarga o'tkazadi, kuratorlarni shifokorlar bilan muntazam o'qitadi va mijozga tez, qulay va sifatli xizmat beradi.»"}
  ]},
@@ -191,7 +191,7 @@ function slideHtml(s){
  if(s.stat)return `<div class="sl stat"><div class="rh"><div class="lab">${s.lab}</div><h3>${s.t}</h3></div><div class="sg">${s.n.map(n=>`<div class="q"><b>${n[0]}</b><span>${n[1]}</span><i>${n[2]}</i></div>`).join('')}</div><div class="sx">${s.p.map(x=>`<span>✓ ${x}</span>`).join('')}</div></div>`;
  if(s.cal)return `<div class="sl road"><div class="rh"><div class="lab">2027</div><h3>${s.t}</h3></div><div class="cal">${s.q.map(q=>`<div class="q"><b>${q[0]}</b><span>${q[1]}</span></div>`).join('')}</div></div>`;
  if(s.qr)return `<div class="sl qrs"><div><div class="lab wl">${s.k}</div><h3>${s.t}</h3><p class="why">${s.w}</p><ul>${s.p.map(x=>`<li>${x}</li>`).join('')}</ul></div><img class="qr" src="${s.qr}" alt="QR"></div>`;
- if(s.done)return `<div class="sl road"><div class="rh"><div class="lab">${s.lab}</div><h3>${s.t}</h3><p class="w">${s.w}</p></div><div class="dn">${s.q.map((q,i)=>`<div class="q ${q[0]}"><span class="nm">${i+1}</span><div><b>${q[1]}</b><span>${q[3]}</span></div><em>${q[0]=='ok'?'✓ ':'✕ '}${q[2]}</em></div>`).join('')}</div></div>`;
+ if(s.done)return `<div class="sl road"><div class="rh"><div class="lab">${s.lab}</div><h3>${s.t}</h3><p class="w">${s.w}</p></div><div class="tdn">${s.q.map((q,i)=>`<div class="q ${q[0]}"><span class="nm">${i+1}</span><div><b>${q[1]}</b><span>${q[3]}</span></div><em>${q[0]=='ok'?'✓ ':'✕ '}${q[2]}</em></div>`).join('')}</div></div>`;
  if(s.cover)return `<div class="sl cover"><div class="glass"><div class="lab">${s.lab}</div><h3>${s.t}</h3><p class="why">${s.w}</p></div></div>`;
  if(s.road){const k=RDS.push(s)-1;return `<div class="sl road"><div class="rh"><div class="lab">${s.lab}</div><h3>${s.t}</h3><p class="w">${s.w}</p></div><div class="rm${s.proj?' pj':''}${s.two?' two':''}">${s.q.map((q,i)=>`<div class="q" tabindex="0" onclick="rdOpen(${k},${i})"><b>${q[0]}</b>${s.proj?`<span>${q[1]}</span>`:q[1].map(x=>`<span>${x}</span>`).join('')}<i class="more">Batafsil →</i></div>`).join('')}</div></div>`}
  if(s.time)return `<div class="sl time"><div><div class="lab">2027</div><h3>${s.t}</h3></div><div class="tl">${s.q.map(q=>`<div class="q"><b>${q[0]}</b>${q.slice(1).map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</div></div>`;
@@ -317,12 +317,10 @@ setInterval(()=>{
 .door .dn .rl{position:relative;display:inline-block;overflow:hidden;height:1.05em}
 .door .dn .ph{visibility:hidden}
 .door .dn b{position:absolute;left:0;top:0;font-weight:inherit}
-.door .dn b.a{animation:silk 4.5s linear infinite,outA 6s cubic-bezier(.65,-0.3,.25,1.3) infinite}
-.door .dn b.b{animation:silk 4.5s linear infinite,inB 6s cubic-bezier(.65,-0.3,.25,1.3) infinite}
-@keyframes outA{0%,35%{transform:translateY(0);opacity:1;filter:none}48%,86%{transform:translateY(-100%);opacity:0;filter:blur(6px)}87%{transform:translateY(100%);opacity:0}100%{transform:translateY(0);opacity:1;filter:none}}
-@keyframes inB{0%,35%{transform:translateY(100%);opacity:0}48%,86%{transform:translateY(0);opacity:1}100%{transform:translateY(-100%);opacity:0;filter:blur(6px)}}
-.door.hr .dn b.a,.door.hr .dn b.b{animation-delay:-2s,-3s}
-.door.hr .dn .g{animation-delay:-2s}
+.door .dn b.a{animation:silk 4.5s linear infinite,outA 1.2s .9s cubic-bezier(.65,-0.3,.25,1.3) both}
+.door .dn b.b{animation:silk 4.5s linear infinite,inB 1.2s .9s cubic-bezier(.65,-0.3,.25,1.3) both}
+@keyframes outA{from{transform:translateY(0);opacity:1;filter:none}to{transform:translateY(-100%);opacity:0;filter:blur(6px)}}
+@keyframes inB{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
 .door:hover .dn .g{background-image:linear-gradient(100deg,rgba(41,99,110,.35) 0%,#6CD6CC 45%,#fff 50%,#6CD6CC 55%,rgba(41,99,110,.35) 100%)}
 @media(max-width:700px){.door .dn{font-size:64px}}
 </style><style>
@@ -368,12 +366,12 @@ setInterval(()=>{
 .qrs .qr{width:300px;border-radius:24px;box-shadow:0 24px 60px rgba(15,46,51,.18)}
 @media(max-width:900px){.sg,.cal{grid-template-columns:repeat(2,minmax(0,1fr))}.qrs{grid-template-columns:1fr}.qrs .qr{width:200px}}
 
-.dn{display:flex;flex-direction:column;gap:12px;width:100%;max-width:1200px}
-.dn .q{display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:center;padding:18px 24px}
-.dn .nm{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#eaf6f5;font-weight:700;color:#29636E}
-.dn b{display:block;font-size:19px;margin-bottom:4px}.dn .q div span{font-size:15px;opacity:.8;line-height:1.4}
-.dn em{font-style:normal;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap}
-.dn .ok em{background:#dff5ec;color:#1f7a55}.dn .q.no em{background:#fbe3e1;color:#a3372b}
+.tdn{display:flex;flex-direction:column;gap:12px;width:100%;max-width:1200px}
+.tdn .q{display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:center;padding:18px 24px}
+.tdn .nm{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#eaf6f5;font-weight:700;color:#29636E}
+.tdn b{display:block;font-size:19px;margin-bottom:4px}.tdn .q div span{font-size:15px;opacity:.8;line-height:1.4}
+.tdn em{font-style:normal;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.tdn .ok em{background:#dff5ec;color:#1f7a55}.tdn .q.no em{background:#fbe3e1;color:#a3372b}
 .rm.two{grid-template-columns:repeat(2,minmax(0,1fr))}.rm.two .q b{font-size:20px;letter-spacing:0;text-transform:none}.rm.two .q span{font-size:16px}
 </style>
 <div id="rdm" onclick="if(event.target===this)rdClose()"><div class="rdc"><button class="rdx" onclick="rdClose()">✕</button><div class="rdb"></div></div></div>
